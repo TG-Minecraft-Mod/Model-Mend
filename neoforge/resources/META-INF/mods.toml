@@ -1,0 +1,30 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "model_mend"
+version = "${VERSION}"
+displayName = "Model Mend"
+authors = "TG"
+logoFile = "assets/model_mend/icon.png"
+description = '''Seals transparent pixel seams and flickering gaps on 2D item models and blocks.'''
+displayTest = "IGNORE_ALL_VERSION"
+[[mixins]]
+config = "model_mend.mixins.json"
+
+[[dependencies.model_mend]]
+modId = "neoforge"
+type = "required"
+mandatory = true
+versionRange = "[20.2,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.model_mend]]
+modId = "minecraft"
+type = "required"
+mandatory = true
+versionRange = "[1.20.2,1.20.5)"
+ordering = "NONE"
+side = "CLIENT"

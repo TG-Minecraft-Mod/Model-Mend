@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "quilt_loader": {
+    "group": "dev.guardians",
+    "id": "model_mend",
+    "version": "${VERSION}",
+    "metadata": {
+      "name": "Model Mend",
+      "description": "Seals transparent pixel seams and flickering gaps on 2D item models and blocks.",
+      "contributors": { "TG": "Author" },
+      "license": "MIT",
+      "icon": "assets/model_mend/icon.png"
+    },
+    "intermediate_mappings": "net.fabricmc:intermediary",
+    "entrypoints": {
+      "modmenu": ["dev.guardians.modelmend.fabric.ModMenuEntry"]
+    },
+    "depends": [
+      { "id": "quilt_loader", "versions": ">=0.26.0" },
+      { "id": "minecraft", "versions": ">=26.1- <26.5-" }
+    ]
+  },
+  "minecraft": { "environment": "client" },
+  "mixin": ["model_mend.mixins.json"]
+}

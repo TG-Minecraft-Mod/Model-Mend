@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "model_mend",
+  "version": "${VERSION}",
+  "name": "Model Mend",
+  "description": "Seals transparent pixel seams and flickering gaps on 2D item models and blocks.",
+  "authors": ["TG"],
+  "license": "MIT",
+  "icon": "assets/model_mend/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "modmenu": ["dev.guardians.modelmend.fabric.ModMenuEntry"]
+  },
+  "mixins": ["model_mend.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": ">=26.1- <26.5-"
+  }
+}

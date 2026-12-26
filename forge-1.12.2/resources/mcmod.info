@@ -1,0 +1,11 @@
+[
+  {
+    "modid": "model_mend",
+    "name": "Model Mend",
+    "description": "Seals transparent pixel seams and flickering gaps on 2D item models and blocks.",
+    "version": "${VERSION}",
+    "mcversion": "1.12.2",
+    "authorList": ["TG"],
+    "logoFile": "assets/model_mend/icon.png"
+  }
+]
