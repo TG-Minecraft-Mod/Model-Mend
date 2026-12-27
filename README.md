@@ -1,6 +1,6 @@
 # Model Mend
 
-Seals transparent pixel seams and flickering lines on 2D item models and blocks across Minecraft `1.12.2`–`26.4.1` (Fabric, Quilt, Forge, NeoForge).
+Seals transparent pixel seams and flickering lines on 2D item models and blocks, from Minecraft 1.12.2 onwards (Fabric, Quilt, Forge, NeoForge).
 
 ## Features
 
