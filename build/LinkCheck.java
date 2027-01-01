@@ -171,7 +171,8 @@ public class LinkCheck {
     static int overrides(ClassNode c, Map<String, ClassNode> mc, Set<String> bad) {
         int n = 0;
         for (MethodNode m : c.methods) {
-            if ((m.access & Opcodes.ACC_PUBLIC) == 0 || m.name.startsWith("<") || m.name.equals("close") || m.name.equals("clickSound")) continue;
+            if ((m.access & Opcodes.ACC_PUBLIC) == 0 || m.name.startsWith("<") || m.name.equals("close") || m.name.equals("clickSound")
+                    || m.name.equals("reloadAndClose")) continue;
             n++;
             String e = has(mc, c.superName, m.name, m.desc, true);
             if (e != null) bad.add("MenuScreen does not replace anything: " + e);

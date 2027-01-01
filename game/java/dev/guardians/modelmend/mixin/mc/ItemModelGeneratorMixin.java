@@ -37,10 +37,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public abstract class ItemModelGeneratorMixin {
     //#if MC<26.1
     @Inject(method = "createSideElements", at = @At("RETURN"))
-    //#if MC<1.21.2
+    //#if MC<1.21.5
     private void modelMend$expandSides(CallbackInfoReturnable<List<BlockElement>> cir) {
     //#endif
-    //#if MC>=1.21.2
+    //#if MC>=1.21.5
     private static void modelMend$expandSides(CallbackInfoReturnable<List<BlockElement>> cir) {
     //#endif
         Config cfg = ModelMend.config();
@@ -50,10 +50,10 @@ public abstract class ItemModelGeneratorMixin {
         float[] b = new float[6];
         for (int i = 0; i < list.size(); i++) {
             BlockElement el = list.get(i);
-            //#if MC<1.21.2
+            //#if MC<1.21.5
             Map<Direction, BlockElementFace> faces = el.faces;
             //#endif
-            //#if MC>=1.21.2
+            //#if MC>=1.21.5
             Map<Direction, BlockElementFace> faces = el.faces();
             //#endif
             if (faces.size() != 1) continue;
@@ -69,7 +69,7 @@ public abstract class ItemModelGeneratorMixin {
             el.from.set(b[0], b[1], b[2]);
             el.to.set(b[3], b[4], b[5]);
             //#endif
-            //#if MC>=1.19.3 && MC<1.21.2
+            //#if MC>=1.19.3 && MC<1.21.5
             b[0] = el.from.x;
             b[1] = el.from.y;
             b[2] = el.from.z;
@@ -80,7 +80,7 @@ public abstract class ItemModelGeneratorMixin {
             el.from.set(b[0], b[1], b[2]);
             el.to.set(b[3], b[4], b[5]);
             //#endif
-            //#if MC>=1.21.2
+            //#if MC>=1.21.5
             b[0] = el.from().x();
             b[1] = el.from().y();
             b[2] = el.from().z();
