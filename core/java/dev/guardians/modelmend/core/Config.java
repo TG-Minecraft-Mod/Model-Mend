@@ -43,8 +43,8 @@ public final class Config {
             cfg.itemRecess = clamp(flt(p, "itemRecess", DEFAULT_ITEM_RECESS), 0.0f, 0.05f);
             cfg.blockExpansion = clamp(flt(p, "blockExpansion", DEFAULT_BLOCK_EXPANSION), 0.0f, 0.02f);
             cfg.uvShrinkScale = clamp(flt(p, "uvShrinkScale", DEFAULT_UV_SHRINK_SCALE), 0.0f, 1.0f);
-        } catch (IOException ignored) {
-            // Keep defaults if unreadable.
+        } catch (IOException | IllegalArgumentException ignored) {
+            // Properties.load also rejects malformed Unicode escapes.
         }
         return cfg;
     }

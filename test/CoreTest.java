@@ -66,6 +66,11 @@ public final class CoreTest {
         if (!b.enabled || b.fixItems) throw new AssertionError("bool mismatch");
         near(b.itemExpansion, 0.012f, "itemExpansion");
         near(b.uvShrinkScale, 0.25f, "uvShrinkScale");
+
+        Files.write(tmp.toPath(), "enabled=false\nitemExpansion=\\uZZZZ\n".getBytes("UTF-8"));
+        Config fallback = Config.load(tmp);
+        if (!fallback.enabled) throw new AssertionError("partial invalid config applied");
+        near(fallback.itemExpansion, Config.DEFAULT_ITEM_EXPANSION, "malformed escape");
     }
 
     private static void near(float actual, float expected, String label) {

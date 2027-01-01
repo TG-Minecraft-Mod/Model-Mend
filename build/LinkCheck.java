@@ -184,7 +184,7 @@ public class LinkCheck {
         Map<String, ClassNode> mine = read(jar, true);
         List<String[]> parts = new ArrayList<>();
         try (ZipFile z = new ZipFile(jar.toFile())) {
-            for (String l : new String(z.getInputStream(z.getEntry("healthbar_heaven.parts")).readAllBytes()).split("\n")) if (!l.isBlank()) parts.add(l.split("="));
+            for (String l : new String(z.getInputStream(z.getEntry("model_mend.parts")).readAllBytes()).split("\n")) if (!l.isBlank()) parts.add(l.split("="));
         }
         boolean ok = true;
         for (int i = 1; i < a.length; i++) {
